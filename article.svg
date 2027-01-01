@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 380" role="img" aria-labelledby="t d">
+<title id="t">The cost of an even split</title><desc id="d">Two bars on a common scale show 830 plus 830, compared with 2,002 small committees and no large ones. The gain is 342.</desc>
+<rect width="740" height="380" rx="14" fill="#f7f4ec"/>
+<g fill="#183337" font-family="system-ui,sans-serif" font-size="23">
+<text x="36" y="48" font-size="28" font-weight="bold">Committees outside the two middle sizes</text>
+<text x="36" y="100">Even split</text><text x="704" y="100" text-anchor="end" font-weight="bold">1,660</text>
+<rect x="36" y="116" width="277" height="62" fill="#13635f"/><rect x="313" y="116" width="277" height="62" fill="#874529"/>
+<g fill="white" text-anchor="middle"><text x="174" y="155">830 small</text><text x="451" y="155">830 large</text></g>
+<text x="36" y="231">All on one side</text><text x="704" y="231" text-anchor="end" font-weight="bold">2,002</text>
+<rect x="36" y="247" width="668" height="62" fill="#13635f"/><text x="370" y="286" fill="white" text-anchor="middle">2,002 small</text>
+<path d="M590 316v10h114v-10" stroke="#183337" stroke-width="2" fill="none"/><text x="647" y="357" text-anchor="middle" font-weight="bold">+342</text></g></svg>

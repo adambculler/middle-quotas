@@ -4,6 +4,8 @@ How many sets can sit outside the two middle levels when both of those levels mu
 
 **On 15 points**, require at least 1,438 sets of size seven and 1,438 of size eight. An equal split above and below those sizes allows at most 1,660 outside sets. The optimum is 2,002, and all of them must be on the same side.
 
+[Read the illustrated introduction: When an Even Split Costs You 342 Sets](article.md)
+
 ## Papers
 
 - [When equal quotas force unequal antichains on the Boolean lattice](middle-quotas.pdf) · [LaTeX](middle-quotas.tex). Start here. This paper studies the limiting advantage of allowing unequal outside counts, sharp comparisons for adjacent shadow increments, and unequal middle quotas.
