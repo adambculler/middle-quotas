@@ -1,0 +1,181 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\textwidth}{6.1in}\setlength{\oddsidemargin}{.2in}
+\setlength{\textheight}{8.65in}\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{0pt}\setlength{\headsep}{.3in}\setlength{\footskip}{30pt}
+\DeclareMathSizes{10.95}{10.95}{8}{8}\DeclareMathSizes{10}{10}{8}{8}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathcal F}\newcommand{\A}{\mathcal A}\newcommand{\U}{\mathcal U}\newcommand{\LL}{\mathcal L}
+\newcommand{\ch}[2]{\binom{#1}{#2}}
+\begin{document}
+\begin{center}
+{\LARGE How far can an antichain extend\\[4pt] beyond two crowded middle levels?\par}
+\vspace{\baselineskip}{\large December 31, 2026\par}\vspace{2pt}
+\end{center}
+\begin{abstract}
+For an antichain on $2k+1$ points, require at least $\binom{2k}{k+1}-s$ members of each of the two middle sizes. How many members can lie outside those sizes? Put $S(i)=(k+2)i-\binom i2$ for $0\le i\le k+3$ and let $q$ be the last index with $S(q)\le s$. For $k\ge8$ and $0\le s\le\binom{k+3}2$, the answer is $2q$, except that one more member fits at $s=k+1$ and $2k+2$. We give the additional exceptions for $k=7$. At every threshold $s=S(q)$ we classify and count all maximizing antichains. The proof uses a four-count form of the shadow criterion for Sperner families and a comparison of two neighboring intervals of the Kruskal--Katona function.
+\end{abstract}
+\section{The question and the answer}
+Write $[n]=\{1,\ldots,n\}$. An antichain is a family of subsets of $[n]$ in which no two distinct members are comparable by inclusion. The $i$th level consists of the sets of size $i$. Sperner's theorem \cite{Sperner} determines the largest antichain. Here the constraints are separate lower bounds on the two middle levels, and the objective counts only members elsewhere.
+
+Let $n=2k+1$, and put
+\[
+ N=\ch{2k+1}k,\qquad B=\ch{2k}{k+1},\qquad r=k+2,\qquad T=\ch{r+1}2.
+\]
+An antichain $\F$ has profile $(x,a,b,y)$ if these are its counts at sizes $<k$, $k$, $k+1$ and $>k+1$, respectively. Write $D_k(s)$ for the maximum of $x+y$ subject to $a,b\ge B-s$. The starting value $B$ has a simple explanation. Choose a point $p$, take all $k$-sets containing $p$ and all $(k+1)$-sets avoiding $p$. This gives $B$ sets on each side. Increasing both counts is impossible, as the shadow criterion below shows.
+
+Denote by $K_i(m)$ the minimum number of distinct $(i-1)$-subsets of $m$ distinct $i$-sets, with $K_i(0)=0$. Put $S=K_r$. On the first block of $r+1$ sets we have
+\begin{equation}\label{eq:first}
+ S(i)=ri-\ch i2\qquad(0\le i\le r+1).
+\end{equation}
+In particular, $S(r)=S(r+1)=T$. Throughout, $s$ is an integer, and for $0\le s\le T$ we take
+\[
+ q=q(s)=\max\{i\in\{0,\ldots,r+1\}: S(i)\le s\}.
+\]
+The last index convention matters: the value $r$ is skipped.
+
+\begin{theorem}[Middle-level quotas]\label{thm:main}
+For $k\ge7$ and $0\le s\le T$,
+\[
+ D_k(s)=2q(s)+
+ \begin{cases}
+  1,&s\in\{k+1,2k+2\},\\
+  1,&k=7\text{ and }s\in\{37,38\},\\
+  0,&\text{otherwise}.
+ \end{cases}
+\]
+At a threshold $s=S(q)$ every maximizer has $x=y=q$ and $a=b=B-s$. In the cases with an extra member, the unordered pair $\{x,y\}$ is $\{0,1\}$, $\{1,2\}$ and $\{1,10\}$, respectively, for $s=k+1$, $s=2k+2$ and the two exceptional values for $k=7$.
+\end{theorem}
+
+The two sides can each pay for $q$ outside members by removing $S(q)$ middle members. The issue is whether a different division of the outside members can do better. In particular, for $k=7$ the best division at $s=37$ is far from balanced. A bound on the product of the two middle counts would not by itself explain this behavior.
+
+\begin{theorem}[Threshold families]\label{thm:structure}
+Let $k\ge7$, $q\in\{0,\ldots,k+1,k+3\}$ and $s=S(q)$. Every maximizer is obtained as follows. Choose $p\in[n]$ and start with the two middle families described above. Choose, independently, two families $\A_-,\A_+$ of $q$ distinct $r$-subsets of $[n]\setminus\{p\}$, each family contained in an $(r+1)$-set of its own. Add $\{[n]\setminus A:A\in\A_-\}\cup\A_+$. Delete precisely the middle members comparable to one of the added sets. The number of labeled maximizers is
+\[
+ (2k+1)\begin{cases}
+ 1,&q=0,\\
+ \displaystyle\ch{2k}{r}^{\!2},&q=1,\\[4pt]
+ \displaystyle\left[\ch{2k}{r+1}\ch{r+1}q\right]^2,&q\ge2.
+ \end{cases}
+\]
+\end{theorem}
+
+\section{Four counts and one shadow inequality}
+The lower shadow $\partial\A$ of a uniform family consists of the sets obtained by removing one point from a member. In colexicographic order, $A$ precedes $C$ if the largest point of their symmetric difference lies in $C$. By the Kruskal--Katona theorem \cite{Kruskal,Katona,Serra}, the first $m$ sets of size $i$ attain $K_i(m)$ and their shadow is an initial segment. In particular $K_i$ is nondecreasing. For $i\ge2$ and $0\le u<\binom t{i-1}$,
+\begin{equation}\label{eq:rec}
+ K_i\left(\ch ti+u\right)=\ch t{i-1}+K_{i-1}(u)\qquad(t\ge i),
+\end{equation}
+with $K_1(m)=1$ for $m>0$. Indeed, after all $i$-sets of $[t]$, the next block adjoins $t+1$ to $(i-1)$-sets in colex order. This also gives \eqref{eq:first}: among the first $i$ facets of an $(r+1)$-set each pair shares one shadow member and no three share one.
+
+The criterion for prescribed rank counts is due to Clements and to Daykin, Godfrey and Hilton \cite{Clements,Daykin}; see Lieby \cite[Theorem~2.8]{Lieby}. We give the reduction for our aggregated counts and construct a witness for every feasible profile. Write $M=K_{k+1}$.
+\begin{proposition}\label{prop:profile}
+Let $k\ge2$. A nonnegative integer profile $(x,a,b,y)$ is feasible if and only if
+\begin{equation}\label{eq:profile}
+ x,y\le\ch{n}{k+2},\qquad b+S(y)\le N,\qquad
+ a+S(x)+M\bigl(b+S(y)\bigr)\le N.
+\end{equation}
+Whenever it is feasible, it is feasible on levels $k-1,k,k+1,k+2$ alone.
+\end{proposition}
+\begin{proof}
+Project the upper outside members down to level $k+2$ by repeatedly replacing the largest level above $k+2$ by its lower shadow. At level $i>k+2$ this increases its count strictly if nonempty: each member yields $i$ incidences and each image has at most $n-i+1<i$ preimages. There is no overlap with the other members, nor is a comparability created, since every image lies in an old member and all remaining sets are smaller than or equal in size to the image. Apply the same argument to the complements of the lower outside members. Consequently the projections have at least $y$ and $x$ sets, respectively, with strict increase on either side that used a more distant level.
+
+Let $\U$ be the union of the original $(k+1)$-level and the $(k+1)$-subsets of upper outside members. Define $\LL$ by adjoining to the original $k$-level all $k$-supersets of lower outside members. These unions are disjoint within each level, and no set in $\LL$ is contained in a set in $\U$. Thus $|\U|\ge b+S(y)$, $|\LL|\ge a+S(x)$ and $|\LL|+|\partial\U|\le N$. This proves necessity.
+
+Conversely take the first $y$ sets of size $k+2$ in colex order, then the first $b$ sets of size $k+1$ after their shadow. The resulting $\U$ is an initial segment. For the lower side do the same with $x,a$ in place of $y,b$, and complement every selected set. Complementation reverses colex order, so $\LL$ is a final segment. The last inequality in \eqref{eq:profile} separates $\LL$ from $\partial\U$. Any cross-comparability would force an intersection there. The chosen families therefore give an antichain.
+\end{proof}
+
+Since $M(B)=N-B$, the complete middle quota $B$ is possible on both sides but cannot be increased on either side with the other fixed. For $0\le u<\binom{2k}k$, \eqref{eq:rec} gives
+\begin{equation}\label{eq:shift}
+ M(B+u)=N-B+K_k(u).
+\end{equation}
+The same formula holds at the upper endpoint by Pascal's identity. Assume now that $0\le s\le B$. If $S(y)\ge s$, the test for meeting both quotas $a,b\ge B-s$ reduces, subject to the size bounds in \eqref{eq:profile}, to
+\begin{equation}\label{eq:cost}
+ K_k\bigl(S(y)-s\bigr)\le s-S(x).
+\end{equation}
+Necessity follows by monotonicity, and sufficiency by taking $a=b=B-s$. If both $S(x),S(y)\le s$, the same choice works by \eqref{eq:profile}. For $k\ge7$, $T\le B$ and $2(k+2)(k+3)\le\binom{2k}k<\binom{2k+1}{k+2}$: the first two inequalities follow by induction, and the last by taking the ratio $k(2k+1)/((k+1)(k+2))$. Thus for the pairs tested below, $x,y\le2(k+3)$ ensures the size bounds, since $S(y)\le(k+2)y$ and $N-B=\binom{2k}k$.
+
+\section{The cost of moving members across the middle}
+\begin{lemma}\label{lem:compare}
+Let $k\ge7$, $1\le q\le k+1$, $1\le j\le q$ and $e\in\{0,1\}$. Put
+\[
+ s=S(q+e)-e,\quad m=S(q+e+j)-s,\quad H=s-S(q-j).
+\]
+Then $K_k(m)>H$, with just one exception: $(k,q,j,e)=(7,5,4,1)$, where $K_k(m)=28$ and $H=29$.
+\end{lemma}
+\begin{proof}
+Put $d=k+3-q-e$. By \eqref{eq:first} and \eqref{eq:rec},
+\begin{align}
+ H&=(j+e)d+\ch{j+e}2-e,\notag\\
+ m&=\begin{cases}
+ jd-\ch{j+1}2+e,&j\le d,\\
+ \ch d2+e+t(k+1)-\ch t2,&j=d+t,\quad t>0.
+ \end{cases}\label{eq:ramps}
+\end{align}
+Here $t\le k+1$, so the second line needs only the first block at rank $k+1$.
+If $m\ge\binom{k+2}2$, then $K_k(m)\ge\binom{k+2}3>T\ge H$. Otherwise the colex segment fits on $k+2$ points. Counting incidences with its shadow gives $3K_k(m)\ge km$.
+
+Suppose first that $k\ge13$. For $1\le j\le d$, the quantity $F=13m-3H$ is concave quadratic in $j$. Its endpoint values are
+\[
+\begin{array}{c|cc}
+ &F(1)&F(d)\\ \hline
+ e=0&10d-13&d(2d-5)\\
+ e=1&7d&2d^2-11d+16.
+\end{array}
+\]
+For $e=1$ both are positive. For $e=0$ we have $d\ge2$; only $d=2$ requires attention, and then at $j=2$ we have $K_k(1)=k>5=H$. For $j=d+t>d$, $m$ increases from its value at $d$ by at least $t(k+2)/2$, whereas $H$ increases by at most $t(k+2)$ since $j+e+d\le k+3$. Hence $F$ increases by at least $7t(k+2)/2$, more than enough even when $F(d)=-2$.
+
+For completeness the remaining finite calculation is given here. For each $e,k$, loop over $q=1,\ldots,k+1$ and $j=1,\ldots,q$, use \eqref{eq:ramps}, and subtract $H$ from $K_k(m)$ using \eqref{eq:rec}. The table gives the minimum strictly positive difference; every nonpositive entry is listed below it.
+\[
+\begin{array}{c|rrrrrr}
+ k&7&8&9&10&11&12\\ \hline
+ e=0&2&3&4&5&6&7\\
+ e=1&5&5&7&8&9&10
+\end{array}
+\]
+The only nonpositive entry has $k=7,q=5,j=4,e=1$ and $m=7,H=29$. In this case $K_7(7)=28$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The choice $x=y=q$ always works. First take a threshold $s=S(q)$. If $x+y\ge2q$ with one count smaller than $q$, complement if necessary and discard outside members until $x=q-j$ and $y=q+j$ for some $1\le j\le q$. For $q\le k+1$, Lemma~\ref{lem:compare} with $e=0$ contradicts \eqref{eq:cost}.
+
+At the final threshold $q=k+3$ we have $s-S(q-j)=\binom j2$ and $m=S(q+j)-s=K_{k+1}(j)$. For $1\le j\le k+2$, $m=j(k+1)-\binom j2\ge\binom j2$, and $1\le m\le\binom{k+2}2$. Thus $K_k(m)\ge km/3>\binom j2$. For $j=k+3$, $m\ge\binom{k+2}2$ and $K_k(m)\ge\binom{k+2}3>T$. This excludes imbalance at the last threshold too.
+
+If both counts are at least $q$, both expanded middle families have size at least $B$. They must have size exactly $B$ by \eqref{eq:shift}, and $a=b=B-s$. Since $S(q+1)>S(q)$ at every chosen index, $x=y=q$. This includes $q=0$.
+
+Now let $S(q)\le s<S(q+1)$, where $0\le q\le k+1$. To test whether $2q+1$ members fit, discard any excess and orient the family so that $y=q+1+j$ and $x=q-j$, $0\le j\le q$. Inequality \eqref{eq:cost} is easiest to satisfy at $s=S(q+1)-1$. For $j=0$ it then reads $k\le k+1-q$, so only $q=0,1$ work. At a smaller $s$ the left side is at least $K_k(2)=2k-1$ and the right at most $k$. These two successes give exactly $s=k+1$ and $s=2k+2$.
+
+For $j\ge1$ use Lemma~\ref{lem:compare} with $e=1$. The exceptional split is $x=1,y=10$ for $k=7$. Here \eqref{eq:cost} becomes $K_7(45-s)\le s-9$. It holds at $s=38,37$ since $K_7(7)=K_7(8)=28$, and fails at $s=36$ since $K_7(9)>27$. Finally in each successful case $q\le k$, so the next threshold has maximum $2q+2$ and requires $a=b=B-S(q+1)$. The present quotas are strictly larger, excluding that total or more. This proves the claimed values and splits.
+\end{proof}
+
+\section{Equality at the thresholds}
+\begin{proof}[Proof of Theorem~\ref{thm:structure}]
+By Theorem~\ref{thm:main}, $x=y=q$ and $a=b=B-S(q)$. The proof gives $|\LL|=|\U|=B$, hence $|\partial\U|=N-B$. Equality in Kruskal--Katona at $|\U|=\binom{2k}{k+1}$ forces $\U$ to be all $(k+1)$-subsets of a $2k$-set. This is the one-term case of the uniqueness theorem of F\"uredi and Griggs \cite{FG} and M\"ors \cite{Mors}; see also \cite[Theorem~4(i)]{Serra}. If $p$ is the omitted point, $\LL$ must consist of all $k$-sets containing $p$.
+
+Strict increase in the projection argument and $S(q+1)>S(q)$ exclude any levels more distant than $k-1,k+2$. Thus the upper outside members and the complements of the lower outside members are two families of $r$-sets avoiding $p$, each of size $q$ and with shadow size $rq-\binom q2$. Indeed, an upper member containing $p$ would give a set in $\U$ containing $p$; a lower member avoiding $p$ would give a set in $\LL$ avoiding $p$.
+
+For such an $r$-uniform family, a shadow member of multiplicity $c$ saves $c-1$ incidences from the count $rq$. Since $c-1\le\binom c2$ and two distinct $r$-sets share at most one shadow member, the total saving is at most $\binom q2$. Equality requires that every pair share a shadow member and that no three share one. For $q\ge2$ write the first two sets as $C\cup\{u\}$ and $C\cup\{v\}$ with $|C|=r-1$. Every further set must omit a point of $C$, so to meet both in $r-1$ points it must contain $u,v$ and exactly $r-2$ points of $C$. All sets therefore lie in $C\cup\{u,v\}$. For $q=0,1$ containment is immediate.
+
+Conversely any two such choices give the required shadow sizes. Every lower member contains $p$ and every upper member avoids $p$, and deleting the indicated shadows removes all remaining comparabilities. Both middle families are forced since their sizes use all available sets. The expanded families recover $p$ uniquely. For $q\ge2$ the union on each side determines its support; for $q=1$ one chooses just the set, not a support. The stated count follows.
+\end{proof}
+
+\section*{Acknowledgments and Research Transparency}
+\begingroup\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+Adam Blake Culler directed the research effort, provided the computing infrastructure and oversaw the verification process. OpenAI GPT-6.3 Astra, used through Hermes Agent, developed the arguments, performed the computations and prepared the manuscript. Separate subagents using the same model checked the proofs and searched the literature. The finite comparisons in Lemma~\ref{lem:compare} use exact integers. The accompanying code reproduces them; it does not constitute a formal verification of the entire proof.
+\par\endgroup
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Clements} G. F. Clements, A minimization problem concerning subsets of a finite set, \emph{Discrete Math.} \textbf{4} (1973), 123--128.
+\bibitem{Daykin} D. E. Daykin, J. Godfrey and A. J. W. Hilton, Existence theorems for Sperner families, \emph{J. Combin. Theory Ser. A} \textbf{17} (1974), 245--251.
+\bibitem{FG} Z. F\"uredi and J. R. Griggs, Families of finite sets with minimum shadows, \emph{Combinatorica} \textbf{6} (1986), 355--363.
+\bibitem{Katona} G. Katona, A theorem of finite sets, in \emph{Theory of Graphs} (Proc. Colloq., Tihany, 1966), Akad\'emiai Kiad\'o, Budapest, 1968, 187--207.
+\bibitem{Kruskal} J. B. Kruskal, The number of simplices in a complex, in \emph{Mathematical Optimization Techniques}, University of California Press, Berkeley, 1963, 251--278.
+\bibitem{Lieby} P. Lieby, Antichains on three levels, \emph{Electron. J. Combin.} \textbf{11} (2004), no.~1, \#R50.
+\bibitem{Mors} M. M\"ors, A generalization of a theorem of Kruskal, \emph{Graphs Combin.} \textbf{1} (1985), 167--183.
+\bibitem{Serra} O. Serra and L. Vena, Extremal families for the Kruskal--Katona theorem, arXiv:2304.05145v1 (2023).
+\bibitem{Sperner} E. Sperner, Ein Satz über Untermengen einer endlichen Menge, \emph{Math. Z.} \textbf{27} (1928), 544--548.
+\end{thebibliography}
+\end{document}

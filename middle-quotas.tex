@@ -1,0 +1,388 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\textwidth}{6.1in}\setlength{\oddsidemargin}{.2in}
+\setlength{\textheight}{8.65in}\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{0pt}\setlength{\headsep}{.3in}\setlength{\footskip}{30pt}
+\DeclareMathSizes{10.95}{10.95}{8}{8}\DeclareMathSizes{10}{10}{8}{8}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000
+\newcommand{\ch}[2]{\binom{#1}{#2}}
+\newcommand{\F}{\mathcal F}\newcommand{\LL}{\mathcal L}
+\newcommand{\Z}{\mathbb Z}\newcommand{\dist}{\operatorname{dist}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\begin{document}
+\begin{center}
+{\LARGE When equal quotas force unequal antichains\\[4pt] on the Boolean lattice\par}
+\vspace{\baselineskip}{\large December 31, 2026\par}\vspace{2pt}
+\end{center}
+\begin{abstract}
+How many members of an antichain can lie outside the two middle levels of an odd Boolean lattice if each middle level must keep a prescribed number of members? We give a limiting optimization formula for two possibly different quotas. With equal quotas, the advantage of an unequal split, measured on the first correction scale, is zero up to a slack fraction of $1/6$ and strictly positive thereafter. Above this threshold even near-optimal splits have a macroscopic imbalance. At an explicit sequence of fractions tending down to $1/6$, one side carries asymptotically all the exterior members. For finite lattices we give a bounded list of candidates for unequal tight quotas, and prove two sharp local inequalities for Kruskal--Katona shadows. These inequalities yield an exact equal-quota rule on an exponentially growing interval.
+\end{abstract}
+\section{The problem and its exact reduction}
+Let $k\ge2$, $n=2k+1$ and $\LL_i=\ch{[n]}i$. Write
+\[
+ B=\ch{2k}{k+1},\qquad H=\ch{2k}k,\qquad
+ N=B+H=\ch nk,\qquad M=\ch n{k+2}.
+\]
+For integers $0\le s,t\le B$, require an antichain $\F\subseteq 2^{[n]}$ to have at least $B-s$ members of $\LL_k$ and $B-t$ of $\LL_{k+1}$. Call $s,t$ the \emph{slacks}. Let $x,y$ count its members strictly below and strictly above these two levels, respectively, and set
+\[
+ E_k(s,t)=\max_{\F}(x+y).
+\]
+The reference value $B$ has a simple witness: take the $k$-sets containing a fixed point and the $(k+1)$-sets avoiding it. Each side has size $B$.
+
+For $r\ge1$ let $K_r(m)$ be the minimum number of distinct $(r-1)$-subsets of $m$ distinct $r$-sets, on an unrestricted ground set. Put $K_r(0)=0$. By Kruskal--Katona \cite{kruskal,katona} a minimizing family is the first $m$ sets in colex order: $A$ precedes $A'$ when the largest point of $A\triangle A'$ belongs to $A'$. Its shadow is again initial. In particular
+\begin{equation}\label{eq:kk}
+ K_r\left(\ch ur+v\right)=\ch u{r-1}+K_{r-1}(v),\quad
+ 0\le v\le\ch u{r-1},\quad u\ge r\ge2.
+\end{equation}
+Here $K_1(v)=1$ for $v>0$. Write
+\[
+ S=K_{k+2},\quad Q(u)=\max\{m:S(m)\le u\},\quad
+ P(u)=\max\{m:K_k(m)\le u\}.
+\]
+The pair $(Q(s),Q(t))$ is always feasible. Its sum will be our baseline; the \emph{gain} is $E_k(s,t)-Q(s)-Q(t)$. For equal slacks the baseline is the best split with $x=y$. It need not be close to optimal in absolute terms. For instance, at $k=7$ and $s=t=1565$ the baseline is $830+830$, while the maximum is $2002$, attained only by $(0,2002)$ and its reverse. This finite calculation is reproduced with the paper.
+
+The classical prescribed-profile theorem of Clements and Daykin--Godfrey--Hilton \cite{clements,daykin,lieby} underlies our reduction. We give the short argument to fix the order of the two slacks; it is the optimization, not rank-profile feasibility, that is at issue here.
+\begin{proposition}\label{prop:exchange}
+For nonnegative integers $x,y\le M$ the exact feasibility conditions are
+\begin{equation}\label{eq:profile}
+ \begin{split}
+ B-t+S(y)&\le N,\\
+ B-s+S(x)+K_{k+1}(B-t+S(y))&\le N.
+ \end{split}
+\end{equation}
+If $y>Q(t)$ they reduce to
+\begin{equation}\label{eq:cost}
+ K_k(S(y)-t)\le s-S(x).
+\end{equation}
+In particular, with the maximum taken over both orientations,
+\begin{equation}\label{eq:exchange}
+ E_k(s,t)=\max\{J_k(s,t),J_k(t,s)\},\quad
+ J_k(s,t)=\max_{0\le x\le Q(s)}\{x+Q(t+P(s-S(x)))\}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Reduce the middle counts to their minima by deletion. Move the lowest occupied exterior rank up one step at a time until it reaches $k-1$. Each subfamily has at least as many upper neighbors as members by counting incidences, so Hall's theorem permits distinct replacements. A new containment would imply an old one. Move the highest ranks down to $k+2$ in the same way. This preserves $x,y$.
+
+The $y$ upper members and the upper middle family together occupy or forbid at least $B-t+S(y)$ positions at rank $k+1$. Their combined lower shadow at rank $k$ is disjoint from both the lower middle family and the upper shadow of the $x$ lower members. Complementation bounds the latter shadow below by $S(x)$. This proves necessity. Conversely, take the first $y$ sets at rank $k+2$, then the next $B-t$ sets after their shadow at rank $k+1$. Take the last $x$ sets at rank $k-1$; their upper shadow is terminal since complementation reverses colex order. The inequalities leave room for the required $k$-sets between disjoint initial and terminal segments, and their disjointness rules out cross-containments.
+
+By \eqref{eq:kk}, $K_{k+1}(B+v)=H+K_k(v)$ for $0\le v\le H$. Also $P(B)=H$ and $Q(N)=M$ by the full-block values and the positive next jumps. Thus \eqref{eq:cost} itself enforces $S(y)-t\le H$. If neither side exceeds its baseline, \eqref{eq:profile} holds by monotonicity. Both sides cannot exceed it. Maximizing the second coordinate at fixed $x\le Q(s)$ now gives \eqref{eq:exchange}, using complementation for the other orientation.
+\end{proof}
+\section{When balance becomes costly}
+For $u\in\mathbb R$ define
+\[
+ T(u)=\sum_{i\ge0}2^{-i}\dist(2^iu,\Z),\qquad U(u)=2T(u/2).
+\]
+The function $T$ is continuous, one-periodic and symmetric about $1/2$. It satisfies $T(u)=\dist(u,\Z)+T(2u)/2$. The appearance of $T$ in middle shadows is classical: see Frankl, Matsumoto, Ruzsa and Tokushige \cite{fmrt}, the survey \cite[\S8.2]{allaart}, and the related Pascal-word convergence in \cite{pascal}. The question here is how three shadow costs interact when the two quotas compete.
+
+\begin{theorem}\label{thm:transition}
+Suppose $s/B\to a$ and $t/B\to b$, with $0<a,b<1$, as $k\to\infty$. Put
+\begin{align*}
+ G(a,b;v)&=U(a)+U(b)-U(a-v)-U(b+v)+v-T(v),\\
+ \Delta(a,b)&=\max\left\{\max_{0\le v\le a}G(a,b;v),\ \max_{0\le v\le b}G(b,a;v)\right\}.
+\end{align*}
+Then
+\begin{equation}\label{eq:limit}
+ \frac{k}{B}\bigl(E_k(s,t)-Q(s)-Q(t)\bigr)\longrightarrow\Delta(a,b).
+\end{equation}
+For equal limiting slacks,
+\begin{equation}\label{eq:phase}
+ \Delta(a,a)=0\quad(0<a\le1/6),\qquad
+ \Delta(a,a)\ge 2a-1/3>0\quad(1/6<a<1).
+\end{equation}
+In the latter range every sequence of feasible splits within $o(B/k)$ of the maximum satisfies $\liminf |x-y|/B>1/3$.
+\end{theorem}
+The scale matters. A zero limit in \eqref{eq:limit} does not exclude an integer gain, nor does it imply that all optimizing splits are balanced.
+
+\begin{lemma}\label{lem:asymptotic}
+For $c\in\{0,2\}$ put $F_c(u)=(2c-2)u+U(u)$. If $0\le m\le\ch n{k+c}$ and $m/B\to u$, then
+\[
+ \frac{k}{B}\bigl(K_{k+c}(m)-m\bigr)\longrightarrow F_c(u).
+\]
+For the inverse $I_0=P$, $I_2=Q$, if $z/B\to u\in[0,2)$ with $z\ge0$, then $k(I_c(z)-z)/B\to-F_c(u)$.
+\end{lemma}
+\begin{proof}
+We include the normalization argument. Let $r=k+c$ and $L=\lceil3\log_2 k\rceil$. Read the largest $L$ coordinates first, in decreasing order of the ground points. In colex the resulting binary prefixes occur in increasing order. Each complete prefix of weight $j$ contributes
+\[
+ \ch{2k+1-L}{r-j}=B2^{1-L}(1+O(L^2/k))
+\]
+sets, uniformly: the probability of that prefix at rank $r$ is $(r)_j(n-r)_{L-j}/(n)_L$ in falling factorials, and $\ch nr/B=2+O(1/k)$. For large $k$ its lower shadow fills the same prefix at rank $r-1$, with count ratio
+\[
+ \frac{k+c-j}{k+2-c-L+j}=1+\frac{2c-2+L-2j}{k}+O(L^2/k^2).
+\]
+Deleting a prefix point reaches only earlier prefixes. A single incomplete prefix costs $O(B2^{-L})$ at either rank. If $z_L$ is the number of complete prefixes divided by $2^L$, then $2z_L=m/B+O(L^2/k+2^{-L})$. Summing the displayed estimates gives
+\[
+ \frac{k}{B}(K_r(m)-m)=(2c-2)\,2z_L+2T_L(z_L)+O(L^3/k+k2^{-L}),
+\]
+where $T_L$ is the sum of the first $L$ terms: on the binary interval of weight $j$ its slope is $L-2j$. Uniform convergence proves the claim. For the inverse, the rank capacities and complete shadows are both asymptotic to $2B$. Hence eventually $m=I_c(z)$ is within the rank capacity and $0\le z-K_r(m)<r+1$. Applying the first part along convergent subsequences of $m/B$ first gives $m/B\to u$, then the stated correction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:transition}]
+Fix the orientation in $J_k(s,t)$. Along any sequence $x\le Q(s)$ with $x/B\to a-v$, put $w=s-S(x)$ and $y=Q(t+P(w))$. Successive applications of Lemma~\ref{lem:asymptotic} give $w/B\to v$, $y/B\to b+v$ and
+\[
+ x+y=s+t-\frac Bk\{F_2(a-v)+F_0(v)+F_2(b+v)+o(1)\}.
+\]
+Here $b+v<2$, and $F_0(v)=T(v)-v$ for $0\le v\le1$. Subtracting the expansion for $Q(s)+Q(t)$ gives $G(a,b;v)$. Each $v\in[0,a]$ is attained as a limit by taking $x=\min\{Q(s),\lfloor(a-v)B\rfloor\}$. Conversely, along a subsequence realizing the upper limit one can fix the orientation and pass to a convergent subsequence of $x/B$. This proves \eqref{eq:limit}. For a split within $o(B/k)$ of optimality, replacing $y$ by its maximum changes it by at most $o(B/k)$; thus every limiting parameter must maximize the corresponding expression globally.
+
+For clarity we give a proof of the Takagi midpoint inequality (see also \cite{lev}):
+\begin{equation}\label{eq:midpoint}
+ 2T((u+w)/2)-T(u)-T(w)\le w-u\qquad(0\le u\le w\le1).
+\end{equation}
+When the arguments lie in one half, doubling and translating that half to $[0,1]$ doubles both sides since the first tent is affine. For $u<w$ repeat until the arguments straddle $1/2$, and reflect if necessary so $u+w\le1$. The left side then equals
+\[
+ 2w-1+T(u+w)-\tfrac12\{T(2u)+T(2w-1)\}.
+\]
+As $1/2\le u+w\le1$, we have $T(u+w)=1-u-w+T(2u+2w-1)/2$. Termwise subadditivity of distance to the integers proves \eqref{eq:midpoint}.
+
+Apply \eqref{eq:midpoint} at $(a-v)/2,(a+v)/2$. It follows that
+\begin{equation}\label{eq:envelope}
+ G(a,a;v)\le h(v):=3v-T(v),\qquad G(a,a;a)=h(a).
+\end{equation}
+The equality uses $2T(a/2)=a+T(a)$. The first three terms of $T$ give $h(v)\le0$ on $[0,1/8]$. On $[1/8,1/4]$ the recursion gives
+\begin{equation}\label{eq:renorm}
+ h(v)=\tfrac14h(4v-1/2).
+\end{equation}
+For $v<1/6$ in this interval, iterating $v\mapsto4v-1/2$ eventually reaches $[0,1/8]$; at $1/6$ it fixes the argument and $h=0$. Since $G(a,a;0)=0$, the first part of \eqref{eq:phase} follows. Two successive tents with weights $1,1/2$ sum to at most $1/2$, so $T\le2/3$ by grouping pairs. Hence $T(v)\le v+1/3$, proving the other half by \eqref{eq:envelope}. Every maximizing $v$ in this case is strictly above $1/6$; compactness gives a strict margin. As the limiting imbalance divided by $B$ is $2v$, the last assertion follows.
+\end{proof}
+
+\begin{corollary}\label{cor:recurring}
+For $i=0,1,\ldots$ put $a_i=(1+2\cdot4^{-i})/6$. Then $\Delta(a_i,a_i)=4^{-i}$. If $s/B,t/B\to a_i$, every split within $o(B/k)$ of optimality tends, after division by $B$ and up to exchange of coordinates, to $(0,2a_i)$.
+\end{corollary}
+\begin{proof}
+On $[0,1/2]$, $h(v)\le2v$ with $h(1/2)=1$, so the maximum is unique. For $i\ge1$, $4a_i-1/2=a_{i-1}$. Equation~\eqref{eq:renorm} and nonpositivity through $1/8$ show inductively that the unique maximum of $h$ on $[0,a_i]$ occurs at $a_i$ and equals $4^{-i}$. Now use \eqref{eq:envelope} and the near-optimality argument above.
+\end{proof}
+
+For an explicit finite witness at $a_0$, take $R=\ch{2k}{k+2}$ and let $s_*$ be the least integer $s$ such that $K_k(B-s)\le s$. Since $S(R)=B$, the split $(0,R)$ is feasible for $s=t=s_*$. By minimality, $0\le s_*-K_k(B-s_*)\le k$; Lemma~\ref{lem:asymptotic} gives first $s_*/B\to1/2$, then $s_*=B/2+o(B/k)$ since $F_0(1/2)=0$. As $F_2(1/2)=2$ and $R/B=(k-1)/(k+2)$, \eqref{eq:limit} gives $E_k(s_*,s_*)=R+o(B/k)$.
+
+\section{Unequal quotas: a finite rule and a growing gain}
+\label{sec:unequal}
+We first give an exact rule in the initial colex block. In this section write
+\(\ell=k+3\) and \(W=\ch{\ell}{2}\). Then
+\[
+ S(i)=(\ell-1)i-\ch{i}{2}\quad(0\le i\le\ell),\qquad
+ S(\ell+i)=W+(\ell-2)i-\ch{i}{2}\quad(0\le i\le\ell-1).
+\]
+In particular, \(S(\ell-1)=S(\ell)=W\) and \(Q(W)=\ell\).
+
+\begin{theorem}[Two targets in each direction]\label{thm:two-targets}
+Let \(k\ge7\) and \(0\le s,t\le W\). Put \(a=Q(s), b=Q(t)\). Retain \((a,b)\). Add the following candidates when the conditions on the right hold:
+\[
+\begin{array}{ll}
+(a,b+1) & t=S(b+1)-1,\quad s-S(a)\ge k;\\[2pt]
+(Q(s-K_k(W-t)),\ell) & 2\le\ell-b\le6,\quad s\ge K_k(W-t).
+\end{array}
+\]
+Do this also with \(s,t\) interchanged, reversing the resulting coordinates. The largest candidate sum is \(E_k(s,t)\). Every maximizing pair with positive gain occurs in this list. The gain is at most two. The smaller-than-baseline coordinate loses at most five sets, and at most three when \(k\ge11\).
+\end{theorem}
+
+\begin{proof}
+Orient a positive gain as \(x=a-j, y=b+d\), where \(0\le j<d\). Write
+\(m=S(b+d)-t>0\) and \(R=s-S(a-j)\). By \eqref{eq:cost}, \(K_k(m)\le R\). If \(a<\ell\), decreasing first-block increments give
+\(R\le S(a+1)-1-S(a-j)\le S(j+1)-1\).
+If \(a=\ell\), then \(R=\ch j2\), which also satisfies this last bound for \(j<\ell\); always \(R\le W\).
+
+Set \(e=\min(d,\ell-1)\), \(M_e=1+\ch{e-1}{2}\), interpreting a binomial coefficient with upper index smaller than the lower one as zero. For \(b<\ell\), subtracting \(S(b+1)-1\) from \(S(b+e)\) gives
+\begin{equation}\label{eq:two-ramps}
+ m\ge M_e+\begin{cases}
+ (e-1)(\ell-b-e),& b+e\le\ell,\\
+ (\ell-e)(b+e-\ell),& b+e>\ell.
+ \end{cases}
+\end{equation}
+For \(b=\ell\) the corresponding lower bound is \(M_e+e(\ell-e)-2\). In particular \(m\ge M_e\). If \(e\ge10\), the first \(M_e\le\ch{k+2}2\) colex \(k\)-sets lie on \(k+2\) points, so counting incidences gives
+\[
+ K_k(M_e)\ge kM_e/3\ge k(e+1)>S(e+1)\ge R.
+\]
+Here the last inequality uses \(R\le W\) when \(e=\ell-1\).
+
+For the remaining cases put \(U_e=S(e)-1\) for \(e\le6\) and \(U_e=S(e+1)\) otherwise. In either case \(R\le U_e\). The following small comparisons use \eqref{eq:kk}:
+\[
+\begin{array}{c|rrrrrrrrr}
+ e&1&2&3&4&5&6&7&8&9\\ \hline
+ c_e&2&3&5&9&10&12&16&22&29\\
+ \min_{7\le k\le20}\{K_k(c_e)-U_e\}&5&2&2&3&1&4&10&23&35
+\end{array}
+\]
+For reproducibility, for each column and each integer \(k=7,\ldots,20\), start with \(z=c_e, r=k\), accumulate \(\ch{u}{r-1}\) for the largest \(u\) with \(\ch ur\le z\), then subtract \(\ch ur\) from \(z\) and decrement \(r\) until \(z=0\). Subtract \(U_e\) and take the column minimum. For \(k\ge21\), \(K_k(c_e)\ge kc_e-\ch{c_e}{2}>U_e\): two distinct sets share at most one facet, and the last inequalities are linear in \(k\) with positive slopes and hold at 21.
+
+Thus \(m<c_e\), ruling out \(e\ge7\) since then \(c_e=M_e\). Now \(d=e\le6\). When \(d=1\), necessarily \(j=0,m=1\), giving the first target. When \(2\le d\le6\), \eqref{eq:two-ramps} and the \(b=\ell\) bound force \(b+d\in\{\ell-1,\ell\}\): in each column \(c_d-M_d\le 2(d-1)\) and \(c_d-M_d\le\ell-d\). The former target \(\ell-1\) can be increased to \(\ell\) at zero cost. For \(y=\ell\) the largest feasible \(x\) is exactly the second candidate. Both retained targets are feasible by \eqref{eq:cost}.
+
+If the gain were at least three, \(j\le d-3\) would give \(R\le S(d-2)-1\), so \(m<c_{d-2}\le M_d\), impossible. Finally, for \(k\ge11\), \(K_k(M_d)=kM_d-\ch{M_d}2>S(d)-1\) for \(d=5,6\), excluding both. This proves the loss bounds.
+\end{proof}
+
+For example, \(k=10,(s,t)=(55,67)\) gives the unique maximum \((0,13)\) against \((5,7)\), attaining the loss of five. The gain of two occurs already at \((s,t)=(k,W-1)\), with the second target \((0,\ell)\).
+
+\begin{lemma}[A common budget]\label{lem:budget}
+If \(\max(s,t)<C=\ch{2k-1}k\), every feasible pair satisfies \(S(x)+S(y)\le s+t\).
+\end{lemma}
+\begin{proof}
+It suffices to consider \(m=S(y)-t>0\), after interchanging sides if necessary. Then \(K_k(m)\le s-S(x)<C=K_k(C)\). Hence \(m<C\), and on \(2k-1\) points incidence counting gives \(K_k(m)\ge m\).
+\end{proof}
+
+\begin{theorem}[An unbounded gain]\label{thm:unequal}
+For \(k\ge4\), put \(r=k+2\) and choose \(1\le h\le k-3\). Set
+\[
+ D=\ch{r+h}r,\qquad s=k,\qquad t=\ch{r+h}{r-1}-1.
+\]
+Then \(E_k(s,t)=D=Q(s)+Q(t)+h+1\). Every maximizing pair is one-sided.
+\end{theorem}
+\begin{proof}
+The last \(h+1\) colex \(r\)-sets on \([r+h]\) have the same largest \(r-1\) elements, namely \(h+2,\ldots,h+r\). Their smallest elements run from 1 to \(h+1\). The first adds one new facet and the rest add none. Thus \(Q(t)=D-h-1\), while \(Q(s)=0\). Since \(K_k(1)=k\), \((0,D)\) is feasible.
+
+Here \(t\le\ch{2k-1}{k+1}-1<C\), so Lemma~\ref{lem:budget} gives a budget of \(S(D)+k-1\). For \(x,y>0\), identify the points of a single common member of two colex minimizers on otherwise disjoint ground sets. The union has \(x+y-1\) members and the two shadows share its common member's \(r\) facets. Consequently
+\(S(x)+S(y)\ge S(x+y-1)+r\).
+Since \(S(D-1)=S(D)\), two positive sides cannot reach \(D\). Nor can a single side exceed it, as \(S(D+1)=S(D)+r-1\).
+\end{proof}
+
+\section{Sharp comparisons of adjacent shadow increments}\label{sec:windows}
+The classical endpoint inequalities for colex intervals (see \cite[Theorem~2.9]{lieby}) bound their weights by the initial and terminal weights in a full level. Here we compare two neighboring intervals at an arbitrary positive jump. The next result does not involve quotas.
+
+\begin{theorem}[Two window bounds]\label{thm:windows}
+Let \(r\ge1\), \(1\le j\le q\) and \(p=K_r(q+1)-K_r(q)>0\). Write
+\begin{align*}
+ A&=K_r(q)-K_r(q-j),&D&=K_r(q+j)-K_r(q),\\
+ D'&=1+K_r(q+1+j)-K_r(q+1).
+\end{align*}
+Then
+\[
+ \frac AD\le5,\qquad \frac{A+p-1}{D'}\le\frac{17}4.
+\]
+The only values strictly above four are \(5\) in the first comparison and \(17/4,29/7\) in the second. Examples, in this order, are \((r,q,j)=(3,2,2),(6,3,3),(8,4,4)\).
+\end{theorem}
+
+\subsection{A prefix estimate}
+Choose \(f\ge1\) with \(\ch{r+f}f\ge q+j+1\). In colex order an \(r\)-set contributes as many new facets as the length of its initial run \(1,2,\ldots\): deleting an element gives a new facet exactly when no smaller element is missing. Complementation reverses colex. If the complementary \(f\)-set has points \(b_1<\cdots<b_f\), the reversed increment is the first coordinate of the weakly increasing tuple \((b_i-i)_{i=1}^f\), with entries in \([0,r]\). Thus the reversed word is \(W_f(r)\), where
+\[
+ W_0(a)=(a),\qquad W_d(a)=W_{d-1}(0)\,W_{d-1}(1)\cdots W_{d-1}(a),\qquad
+ n_d(a)=|W_d(a)|=\ch{a+d}d.
+\]
+For \(d\ge1\), let \(L_d(t)\) be the weight (sum of letters) of the first \(t\) letters of the nested limit of \(W_d(a)\) as \(a\to\infty\). The mean of \(W_d(a)\) is \(a/(d+1)\), by the binomial summation identity, and every prefix has at most this mean: induct on \(d\), using the increasing child means. Every suffix therefore has at least this mean. The convex function
+\[
+ Z_d(t)=\max_{b\in\Z_{\ge0}}\frac{bt-\ch{b+d}{d+1}}d\qquad(t\ge0)
+\]
+joins the origin and the points \((n_d(a),a n_d(a)/(d+1))\). Indeed the consecutive lines with indices \(a,a+1\) cross at \(n_d(a)\). Each segment majorizes the corresponding child prefix, so \(L_d(t)\le Z_d(t)\) at integers. Convexity and \(Z_d(0)=0\) imply superadditivity on the nonnegative axis.
+
+\begin{lemma}\label{lem:prefix-sharp}
+For integers \(d\ge2\) and \(s\ge0\), \(Z_d(2s+2)\le5(L_d(s)+1)\).
+\end{lemma}
+\begin{proof}
+Peel complete children from a prefix, descending into its one unfinished child at each step. Each \(W_{i-1}(u)\) occurs at most once at height \(i\), \(1\le i\le d\). Its contribution to \(2bs-5dL_d(s)\) is
+\((2b-5du/i)n_{i-1}(u)\). Bound this by its positive part and use \(d/i\ge1\), retaining an improvement of at least \(\min(5,(2b-5)_+)\) in the bound for \(i=u=1\) (also when that child is absent). Summing over heights gives
+\[
+ 2bs-5dL_d(s)\le J_d(b):=
+ \sum_{u\ge0}(2b-5u)_+\ch{u+d}{d-1}-\min(5,(2b-5)_+),
+\]
+where \(z_+=\max(z,0)\). We claim \(J_d(b)+2b\le\ch{b+d}{d+1}+5d\). For \(b=0,1,2,3,4\) the respective right-minus-left differences are
+\[
+ 5d,\quad 3d-1,\quad 2d-2,\quad d-2,\quad \ch{d+1}3-1.
+\]
+For \(b\ge4\), putting \(u_0=\lfloor(2b+1)/5\rfloor\), the increment of the left side is at most
+\[
+ 2\ch{u_0+d+1}d\le\ch{b+d}d.
+\]
+The first bound sums the increments of at most two per positive summand, including the extra linear term. For the second, at \(d=2\) it suffices that \(2(u_0+3)(u_0+2)\le(b+2)(b+1)\); this follows by substitution for \(b=4,5\) and \(u_0\le(2b+1)/5\) thereafter. The ratio of the right binomial coefficient to the left one increases in \(d\). This proves the claim and hence the lemma by maximizing over \(b\).
+\end{proof}
+
+\subsection{The pivot and its containing block}
+\begin{proof}[Proof of Theorem~\ref{thm:windows}]
+In the reversed word, \(A\) sums the \(j\) letters following the pivot \(p\); \(D\) sums the pivot and the preceding \(j-1\) letters, and \(D'\) is one plus the sum of the preceding \(j\) letters. Consecutive letters increase by at most one. Take the smallest recursive block of height \(h\) containing the pivot and all \(j\) preceding letters.
+
+If \(h=1\), then \(j\le p\), \(D=jp-\ch j2\), \(D'=1+jp-\ch{j+1}2\), and \(A\le jp+\ch{j+1}2\). Thus \(A\le3D\) and
+\[
+ A+p-1-4D'\le (j-2)(5-j)/2-(3j-1)(p-j).
+\]
+A positive excess requires \(p=j=3\) or \(p=j=4\); in either case it must equal one. This gives the two stated shifted ratios.
+
+Otherwise write \(h=d+1\), and let the pivot have \(s\) earlier letters in its child \(W_d(a)\). With local notation put
+\[
+ y=j-s,\quad N_0=n_h(a-1),\quad L=n_d(a),\quad g=L_d(s),\quad T_0=2s+y+1.
+\]
+Minimality gives \(1\le y\le N_0\) and \(a\ge1\). The preceding children form \(W_h(a-1)\). Its suffix weight \(H_0(v)\) is at least \(cv\), where \(c=(a-1)/(d+2)\). Consequently
+\[
+ D=g+p+H_0(y-1),\qquad D'=g+1+H_0(y).
+\]
+Starting at the beginning of the pivot child and ending after the right window gives
+\begin{equation}\label{eq:majorant}
+ A+g+p\le V(T_0),\qquad
+ V(t)=\begin{cases}Z_d(t),&0\le t\le L,\\
+ Z_h(N_0+t)-Z_h(N_0),&t>L.
+ \end{cases}
+\end{equation}
+Indeed, after the pivot child the bound uses the height-\(h\) prefix and subtracts the exact weight at \(N_0\). If the interval passes the end of that height-\(h\) block, it continues through complete height-\(h\) blocks and possibly one prefix. Superadditivity of \(Z_h\) still gives the bound. Also \(V\le Z_d\): the pieces agree at \(L\), and a later slope \(b/h\) begins at \(t=n_h(b-1)-N_0\ge n_d(b-1)\), where \(Z_d\) already has right slope \(b/d\) or larger.
+
+Suppose first \(d,a\ge2\) or \(d=1,a\ge5\). Then
+\[
+ N_0+T_0\le2n_h(a)\le n_h(2a-1).
+\]
+For the second inequality the ratio of the two lengths increases in \(h\) and \(a\); check \((h,a)=(3,2),(2,5)\). Thus all slopes through \(T_0\) are at most \(\max(a/d,(2a-1)/h)\le4c\). For \(d\ge2\), Lemma~\ref{lem:prefix-sharp} gives
+\[
+ V(T_0)\le5(g+1)+4c(y-1).
+\]
+Subtracting \(g+p\) and using \(p\ge1\) yields \(A\le4D\); subtracting \(g+1\) gives \(A+p-1\le4D'\).
+
+For \(d=1,a\ge5\), slopes are at most \(a<4c\); \(p=s\ge1\) and \(g=\ch s2\). At integer arguments \(Z_1(z)=\ch z2\), so
+\[
+ Z_1(2s+2)\le5(g+p)+1,\qquad Z_1(2s+1)\le5(g+1)+1.
+\]
+For \(v>0\), integrality gives \(4H_0(v)\ge av+1\). Apply this with \(v=y-1\) and \(v=y\), respectively, to absorb the extra unit while extending the two bounds to \(T_0\). In the first comparison with \(y=1\) the unit is unnecessary for \(s\ge2\). When \(s=y=1\), \(D=1\) and \(A\le5\).
+
+If \(a=1\), positivity forces \(s=d,y=1\), whence \(V(T_0)=3\) and both comparisons are at most four. For the remaining \(d=1,a=2,3,4\), substitute \(1\le s\le a\), \(1\le y\le n_2(a-1)\) into \eqref{eq:majorant} with \(p=s,g=\ch s2\) and \(H_0(v)\) the last \(v\) letters summed in \((0)(0,1)\cdots(0,1,\ldots,a-1)\). The resulting upper bounds are
+\[
+\begin{array}{c|ccc}
+ a&2&3&4\\ \hline
+ \max (V(T_0)-g-p)/D\ \text{excluding }(s,y)=(1,1)&13/4&3&19/6\\
+ \max (V(T_0)-g-1)/D'&13/4&19/6&35/12
+\end{array}
+\]
+The excluded case again has \(D=1,A\le5\). This exhausts the cases. Direct substitution of the three examples proves attainability.
+\end{proof}
+
+\section{An exact equal-quota rule beyond polynomial slack}\label{sec:tight}
+The asymptotic gain concerns a particular normalization. It does not decide whether one extra set fits. The two window bounds give an integer statement on a different scale.
+
+\begin{theorem}\label{thm:tight}
+Let \(h\ge0\) be an integer, \(k>5(h+1)\), and \(0\le s<\ch{k+h}{k-1}\). Write \(q=Q(s)\) and \(p=S(q+1)-S(q)\). Then
+\[
+ E_k(s,s)=\begin{cases}
+ 2q+1,&s=S(q+1)-1\ \text{and}\ p\ge k+1,\\
+ 2q,&\text{otherwise}.
+ \end{cases}
+\]
+In the first case the maximizing pairs are \((q,q+1)\) and its reversal. At every threshold \(s=S(q)\) the only maximizing pair is \((q,q)\).
+\end{theorem}
+\begin{proof}
+For \(1\le m\le\ch{k+h}k\), counting facets on \(k+h\) points gives \(K_k(m)\ge km/(h+1)>5m\). For larger \(m\), \(K_k(m)\ge\ch{k+h}{k-1}>s\). In particular, whenever a positive argument can be paid for out of slack \(s\), its cost exceeds five times the argument.
+
+Suppose the smaller coordinate is \(q-j\), with \(1\le j\le q\). To beat \(2q\), the other coordinate must reach at least \(q+1+j\). By \eqref{eq:cost} this requires
+\[
+ K_k\big(1+S(q+1+j)-S(q+1)\big)\le S(q+1)-1-S(q-j).
+\]
+This contradicts the shifted comparison of Theorem~\ref{thm:windows} applied to \(r=k+2\), since \(p>0\). At a threshold \(s=S(q)\), even a tie with this smaller coordinate would require
+\[
+ K_k\big(S(q+j)-S(q)\big)\le S(q)-S(q-j),
+\]
+contradicting the first comparison. For \(q=0\) there is no such smaller coordinate.
+
+It remains to keep one coordinate at \(q\). The available budget \(s-S(q)\) is at most \(p-1\le k+1\). Since \(K_k(1)=k\) and \(K_k(2)=2k-1>k+1\), the other coordinate can pass \(q\) exactly when the first excess costs \(k\) and fits, namely \(S(q+1)-s=1\) and \(p\ge k+1\). In that case the next increment is at least \(p-1>0\), by the reversed word description, so \(q+2\) is impossible. This also proves the threshold assertion.
+\end{proof}
+
+For example, taking \(h=\lfloor k/6\rfloor-1\) for \(k\ge6\) gives an exponentially growing upper limit on the slack, since \(\ch{k+h}{h+1}\ge((k+h)/(h+1))^{h+1}\). In contrast, the fixed-fraction result concerns gains on the scale \(B/k\). The first slack at which an equal-quota gain of two becomes possible is a distinct finite-size question; we do not infer its location from the limiting transition.
+
+\section*{Acknowledgments and research transparency}
+\begingroup\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+Adam Blake Culler provided research direction, computing infrastructure and verification oversight.\par
+GPT-6.3 Astra through Hermes Agent developed the arguments, drafted the text and prepared the computational checks. Separate instances of the same model searched the literature and reviewed the proofs. The finite checks are not a formal verification of the proofs or independent human peer review.\par
+\endgroup
+\begin{thebibliography}{99}
+\bibitem{allaart} P. C. Allaart and K. Kawamura, The Takagi function: a survey, \emph{Real Anal. Exchange} \textbf{37} (2011/12), 1--54.
+\bibitem{clements} G. F. Clements, A minimization problem concerning subsets of a finite set, \emph{Discrete Math.} \textbf{4} (1973), 123--128.
+\bibitem{daykin} D. E. Daykin, J. Godfrey and A. J. W. Hilton, Existence theorems for Sperner families, \emph{J. Combin. Theory Ser. A} \textbf{17} (1974), 245--251.
+\bibitem{fmrt} P. Frankl, M. Matsumoto, I. Z. Ruzsa and N. Tokushige, Minimum shadows in uniform hypergraphs and a generalization of the Takagi function, \emph{J. Combin. Theory Ser. A} \textbf{69} (1995), 125--148.
+\bibitem{pascal} E. Janvresse, T. de la Rue and Y. Velenik, Self-similar corrections to the ergodic theorem for the Pascal-adic transformation, arXiv:math/0406078, Theorem 2.1.
+\bibitem{katona} G. Katona, A theorem of finite sets, in \emph{Theory of Graphs} (Proc. Colloq., Tihany, 1966), Akad\'emiai Kiad\'o, Budapest, 1968, 187--207.
+\bibitem{kruskal} J. B. Kruskal, The number of simplices in a complex, in R. Bellman (ed.), \emph{Mathematical Optimization Techniques}, University of California Press, Berkeley, 1963, 251--278.
+\bibitem{lev} V. F. Lev, Edge-isoperimetric problem for Cayley graphs and generalized Takagi function, arXiv:1202.2566.
+\bibitem{lieby} P. Lieby, Antichains on three levels, \emph{Electron. J. Combin.} \textbf{11} (2004), \#R50.
+\end{thebibliography}
+\end{document}

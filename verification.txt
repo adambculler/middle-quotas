@@ -1,0 +1,54 @@
+Main paper (checks/)
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.071s
+
+OK
+n=3: 20 antichains, 4 quota pairs
+n=5: 7,581 antichains, 25 quota pairs
+k=3: 256 ordered quota pairs vs unshifted profile test
+k=4: 3,249 ordered quota pairs vs unshifted profile test
+Windows: 141,431 triples, both inequalities; 135,474 common-bound checks
+Equal k=49, h=1: 51 values, 1 bonuses, 1 thresholds
+Equal k=50, h=1: 52 values, 1 bonuses, 1 thresholds
+Equal k=73, h=2: 2,776 values, 2 bonuses, 64 thresholds
+Equal k=74, h=2: 2,851 values, 2 bonuses, 65 thresholds
+Equal k=75, h=2: 2,927 values, 2 bonuses, 66 thresholds
+Equal k=97, h=3: 295 values, 1 bonuses, 57 thresholds
+Unequal: 45 exact boundary checks; full split tests through k=9
+15 points, quotas 1438: balanced 1660, optimum 2002, only one-sided
+Symmetric construction: k, scaled certified gain k(R-2Q)/B (display rounded)
+   7  0.540793
+  12  0.757985
+  20  0.870524
+  50  0.974445
+ 150  0.991063
+ 400  0.994921
+1000  0.992257
+All checks passed
+Unequal quotas: 126 comparisons; minima [5, 2, 2, 3, 1, 4, 10, 23, 35]
+Convex-majorant coefficient inequalities checked for 2 <= d <= 100, 0 <= b <= 100.
+Small child upper bounds: [('13/4', '13/4'), ('3', '19/6'), ('19/6', '35/12')]
+15-point example: quota 1438 balanced 1660 optimum 2002 unique up to reflection.
+674,755 positive-pivot windows from actual colex sets; only values above four: 5 and 17/4, 29/7.
+Exact rational checks: seven recurring endpoints and the full triangular grid of mesh 1/96.
+Original profile vs two targets: k=7..20, 321,734 ordered quota pairs; positive gains 5,762; gains of two 266.
+
+Companion (threshold-checks/)
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.010s
+
+OK
+Finite lemma: binomial and independently constructed shadows agree.
+Minimum positive margins (e=0, e=1), k=7..12: [(2, 5), (3, 5), (4, 7), (5, 8), (6, 9), (7, 10)]
+Nonpositive cases (k,q,j,e,cost,H): [(7, 5, 4, 1, 28, 29)]
+k=7..32: 7046 quotas, 585 threshold splits, 54 bonus splits checked.
+Explicit incomparable family: n=15, s=37, counts=(1, 2966, 2966, 10).
+Explicit incomparable family: n=15, s=38, counts=(1, 2965, 2965, 10).
+k=7, s=35, quota=2968, maximum=10, splits=[(5, 5)]
+k=7, s=36, quota=2967, maximum=10, splits=[(0, 10), (5, 5)]
+k=7, s=37, quota=2966, maximum=11, splits=[(1, 10)]
+k=7, s=38, quota=2965, maximum=11, splits=[(1, 10)]
+k=7, s=39, quota=2964, maximum=12, splits=[(6, 6)]
+All checks passed. The finite sweep is a check, not a proof for arbitrary k.
